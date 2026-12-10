@@ -26,7 +26,7 @@ A small, opinionated Lovelace layout that:
 
 This repo contains:
 - `example.yml` — a sanitized, copy‑ready Lovelace snippet using placeholder sensor IDs. One explicit card block per service — no extra HACS dependencies beyond the ones listed below.
-- `example-auto-entities.yml` — the same dashboard, but the per-service card blocks are generated from a single list via the `custom:auto-entities` card instead of hand-copied. Adding a service means editing one list instead of copy-pasting a card block. Requires the additional `auto-entities` HACS card (see Prerequisites). **This variant hasn't been verified against a live Home Assistant instance yet** — test it before relying on it as your primary dashboard, and fall back to `example.yml` if anything doesn't render.
+- `example-auto-entities.yml` — the same dashboard, with the per-service card blocks placed in a `custom:auto-entities` grid that arranges them in two columns automatically. Each service's block is still written out in full, as in `example.yml`; what you skip is pairing services into rows by hand. This is the layout the preview screenshot comes from. Requires the additional `auto-entities` HACS card (see Prerequisites).
 - `README.md` — this guide.
 
 ## Prerequisites
@@ -49,15 +49,15 @@ Recommended Home Assistant version: latest stable release.
 ## Install (Manual)
 
 1. Install and configure HACS (see the link in Prerequisites), then install the dependencies above via HACS (recommended) or add them manually to `www/community/`.
-2. Open your Lovelace dashboard (Edit). Choose manual card and paste the contents of `example.yaml` (or use `raw config editor`).
+2. Open your Lovelace dashboard (Edit). Choose manual card and paste the contents of `example.yml` or `example-auto-entities.yml` (or use `raw config editor`).
 3. Replace the placeholder sensor entity IDs with your own.
 
 ## Configuration
 
-This example uses a single `services` array in the templates. Replace placeholders with your actual status sensors. Each status sensor should expose a state that the templates can interpret (the example expects `up` for healthy services). If your sensors use different states, adapt the templates accordingly.
+Each service appears in three places: the `services` list in `ts-services_up-down.yml`, the summary tile's `entities:` list and name lookup, and that service's own card block in the layout file. Replace the placeholders in all three with your actual status sensors. Each status sensor should expose a state that the templates can interpret (the example expects `up` for healthy services). If your sensors use different states, adapt the templates accordingly.
 
 Placeholders used:
-- `sensor.service_1_status`, `sensor.service_2_status`, ...
+- `sensor.service_a_status` through `sensor.service_h_status` (labelled Service A–H)
 
 Default icons used in the example are Material Design Icons (mdi:). We recommend using mdi names that are already available in Home Assistant.
 
@@ -80,14 +80,14 @@ This example contains only entity IDs and no credentials or hostnames. Before pu
 ## Example usage
 
 0. Add the content of `ts-services_up-down.yml` to your Home Assistant's `configuration.yml` settings, under 'Sensors'. Make sure to customize the sensor names to your own systems' names. Restart HA. 
-1. Copy the code `example.yaml` into a Lovelace manual card.
+1. Copy the code from `example.yml` (or `example-auto-entities.yml`) into a Lovelace manual card.
 2. Replace the `sensor.service_*_status` placeholders with your sensors.
 3. Optionally adjust `hours_to_show` and `bar.amount` in the `uptime-card` sections.
 4. Use ok=['up'] or an equivalent setting to help translate the correct bar values as 'on' if your sensor reports back a different status value.
 
 ## Files
 - `example.yml` — sanitized Lovelace YAML with placeholders, one explicit card block per service.
-- `example-auto-entities.yml` — same dashboard, generated from a single service list via `custom:auto-entities` (requires that extra HACS card; not yet verified live — see Files note above).
+- `example-auto-entities.yml` — same dashboard, laid out in a `custom:auto-entities` grid instead of hand-paired rows (requires that extra HACS card).
 - `ts-services_up-down.yml` - meta service up/down/unknown check; template sensor.
 
 ## Credits

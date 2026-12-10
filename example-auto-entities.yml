@@ -3,8 +3,8 @@ cards:
   - type: horizontal-stack
     cards:
       - type: custom:mushroom-title-card
-        title: Network 💢
-        subtitle: Uptime Status
+        title: Network
+        subtitle: 💢 Uptime Status
         alignment: start
       - type: custom:mushroom-template-card
         entity: sensor.services_all_up
@@ -21,7 +21,7 @@ cards:
           {% if is_state('sensor.services_all_up', 'up') %} Everything's Online
           🟢 {% elif is_state('sensor.services_all_up', 'unknown') %} Status
           Unknown ❓ {% else %} Something's Wrong! ❌ {% endif %}
-        secondary: >
+        secondary: |
           {% if is_state('sensor.services_all_up', 'up') %}
             All Services Working 💪
           {% else %}
@@ -88,7 +88,7 @@ cards:
     filter:
       include:
         - type: custom:stack-in-card
-          mode: horizontal
+          mode: vertical
           cards:
             - type: custom:mushroom-template-card
               entity: sensor.service_a_status
@@ -138,8 +138,15 @@ cards:
                     .primary,
                     .secondary {
                       white-space: normal !important;
+                      font-size: 0.9em;
                       overflow: visible !important;
                       text-overflow: clip !important;
+                    }
+                    .secondary {
+                      {% set s = states(config.entity) %}
+                      color: {{ 'var(--green-color, #4caf50)' if s == 'up'
+                                else 'var(--orange-color, #ff9800)' if s == 'unknown'
+                                else 'var(--red-color, #f44336)' }} !important;
                     }
             - type: custom:uptime-card
               entity: sensor.service_a_status
@@ -155,20 +162,23 @@ cards:
               bar:
                 height: 80
                 round: 10
-                spacing: 10
+                spacing: 2
                 amount: 24
               card_mod:
                 style: |
                   ha-card {
-                    position: relative;
-                    top: 0px;
-                    left: -67%;
+                    margin-top: 8px;
+                    padding: 4px 8px;
                     overflow: visible !important;
-                    width: 150%;
                     border-color: transparent;
+                    box-shadow: none;
+                    }
+                    ha-card > div {
+                      margin: -6px 0 -8px 0 !important;
+                      padding: 0 !important;
                   }
         - type: custom:stack-in-card
-          mode: horizontal
+          mode: vertical
           cards:
             - type: custom:mushroom-template-card
               entity: sensor.service_b_status
@@ -218,8 +228,15 @@ cards:
                     .primary,
                     .secondary {
                       white-space: normal !important;
+                      font-size: 0.9em;
                       overflow: visible !important;
                       text-overflow: clip !important;
+                    }
+                    .secondary {
+                      {% set s = states(config.entity) %}
+                      color: {{ 'var(--green-color, #4caf50)' if s == 'up'
+                                else 'var(--orange-color, #ff9800)' if s == 'unknown'
+                                else 'var(--red-color, #f44336)' }} !important;
                     }
             - type: custom:uptime-card
               entity: sensor.service_b_status
@@ -235,20 +252,23 @@ cards:
               bar:
                 height: 80
                 round: 10
-                spacing: 10
+                spacing: 2
                 amount: 24
               card_mod:
                 style: |
                   ha-card {
-                    position: relative;
-                    top: 0px;
-                    left: -67%;
+                    margin-top: 8px;
+                    padding: 4px 8px;
                     overflow: visible !important;
-                    width: 150%;
                     border-color: transparent;
+                    box-shadow: none;
+                    }
+                    ha-card > div {
+                      margin: -6px 0 -8px 0 !important;
+                      padding: 0 !important;
                   }
         - type: custom:stack-in-card
-          mode: horizontal
+          mode: vertical
           cards:
             - type: custom:mushroom-template-card
               entity: sensor.service_c_status
@@ -298,8 +318,15 @@ cards:
                     .primary,
                     .secondary {
                       white-space: normal !important;
+                      font-size: 0.9em;
                       overflow: visible !important;
                       text-overflow: clip !important;
+                    }
+                    .secondary {
+                      {% set s = states(config.entity) %}
+                      color: {{ 'var(--green-color, #4caf50)' if s == 'up'
+                                else 'var(--orange-color, #ff9800)' if s == 'unknown'
+                                else 'var(--red-color, #f44336)' }} !important;
                     }
             - type: custom:uptime-card
               entity: sensor.service_c_status
@@ -315,20 +342,23 @@ cards:
               bar:
                 height: 80
                 round: 10
-                spacing: 10
+                spacing: 2
                 amount: 24
               card_mod:
                 style: |
                   ha-card {
-                    position: relative;
-                    top: 0px;
-                    left: -67%;
+                    margin-top: 8px;
+                    padding: 4px 8px;
                     overflow: visible !important;
-                    width: 150%;
                     border-color: transparent;
+                    box-shadow: none;
+                    }
+                    ha-card > div {
+                      margin: -6px 0 -8px 0 !important;
+                      padding: 0 !important;
                   }
         - type: custom:stack-in-card
-          mode: horizontal
+          mode: vertical
           cards:
             - type: custom:mushroom-template-card
               entity: sensor.service_d_status
@@ -378,8 +408,15 @@ cards:
                     .primary,
                     .secondary {
                       white-space: normal !important;
+                      font-size: 0.9em;
                       overflow: visible !important;
                       text-overflow: clip !important;
+                    }
+                    .secondary {
+                      {% set s = states(config.entity) %}
+                      color: {{ 'var(--green-color, #4caf50)' if s == 'up'
+                                else 'var(--orange-color, #ff9800)' if s == 'unknown'
+                                else 'var(--red-color, #f44336)' }} !important;
                     }
             - type: custom:uptime-card
               entity: sensor.service_d_status
@@ -395,20 +432,23 @@ cards:
               bar:
                 height: 80
                 round: 10
-                spacing: 10
+                spacing: 2
                 amount: 24
               card_mod:
                 style: |
                   ha-card {
-                    position: relative;
-                    top: 0px;
-                    left: -67%;
+                    margin-top: 8px;
+                    padding: 4px 8px;
                     overflow: visible !important;
-                    width: 150%;
                     border-color: transparent;
+                    box-shadow: none;
+                    }
+                    ha-card > div {
+                      margin: -6px 0 -8px 0 !important;
+                      padding: 0 !important;
                   }
         - type: custom:stack-in-card
-          mode: horizontal
+          mode: vertical
           cards:
             - type: custom:mushroom-template-card
               entity: sensor.service_e_status
@@ -458,8 +498,15 @@ cards:
                     .primary,
                     .secondary {
                       white-space: normal !important;
+                      font-size: 0.9em;
                       overflow: visible !important;
                       text-overflow: clip !important;
+                    }
+                    .secondary {
+                      {% set s = states(config.entity) %}
+                      color: {{ 'var(--green-color, #4caf50)' if s == 'up'
+                                else 'var(--orange-color, #ff9800)' if s == 'unknown'
+                                else 'var(--red-color, #f44336)' }} !important;
                     }
             - type: custom:uptime-card
               entity: sensor.service_e_status
@@ -475,20 +522,23 @@ cards:
               bar:
                 height: 80
                 round: 10
-                spacing: 10
+                spacing: 2
                 amount: 24
               card_mod:
                 style: |
                   ha-card {
-                    position: relative;
-                    top: 0px;
-                    left: -67%;
+                    margin-top: 8px;
+                    padding: 4px 8px;
                     overflow: visible !important;
-                    width: 150%;
                     border-color: transparent;
+                    box-shadow: none;
+                    }
+                    ha-card > div {
+                      margin: -6px 0 -8px 0 !important;
+                      padding: 0 !important;
                   }
         - type: custom:stack-in-card
-          mode: horizontal
+          mode: vertical
           cards:
             - type: custom:mushroom-template-card
               entity: sensor.service_f_status
@@ -518,7 +568,7 @@ cards:
                 {% else %}
                   red
                 {% endif %}
-              icon: mdi:cloud
+              icon: mdi:cloud-outline
               fill_container: true
               layout: horizontal
               tap_action:
@@ -538,8 +588,15 @@ cards:
                     .primary,
                     .secondary {
                       white-space: normal !important;
+                      font-size: 0.9em;
                       overflow: visible !important;
                       text-overflow: clip !important;
+                    }
+                    .secondary {
+                      {% set s = states(config.entity) %}
+                      color: {{ 'var(--green-color, #4caf50)' if s == 'up'
+                                else 'var(--orange-color, #ff9800)' if s == 'unknown'
+                                else 'var(--red-color, #f44336)' }} !important;
                     }
             - type: custom:uptime-card
               entity: sensor.service_f_status
@@ -555,20 +612,23 @@ cards:
               bar:
                 height: 80
                 round: 10
-                spacing: 10
+                spacing: 2
                 amount: 24
               card_mod:
                 style: |
                   ha-card {
-                    position: relative;
-                    top: 0px;
-                    left: -67%;
+                    margin-top: 8px;
+                    padding: 4px 8px;
                     overflow: visible !important;
-                    width: 150%;
                     border-color: transparent;
+                    box-shadow: none;
+                    }
+                    ha-card > div {
+                      margin: -6px 0 -8px 0 !important;
+                      padding: 0 !important;
                   }
         - type: custom:stack-in-card
-          mode: horizontal
+          mode: vertical
           cards:
             - type: custom:mushroom-template-card
               entity: sensor.service_g_status
@@ -618,8 +678,15 @@ cards:
                     .primary,
                     .secondary {
                       white-space: normal !important;
+                      font-size: 0.9em;
                       overflow: visible !important;
                       text-overflow: clip !important;
+                    }
+                    .secondary {
+                      {% set s = states(config.entity) %}
+                      color: {{ 'var(--green-color, #4caf50)' if s == 'up'
+                                else 'var(--orange-color, #ff9800)' if s == 'unknown'
+                                else 'var(--red-color, #f44336)' }} !important;
                     }
             - type: custom:uptime-card
               entity: sensor.service_g_status
@@ -635,20 +702,23 @@ cards:
               bar:
                 height: 80
                 round: 10
-                spacing: 10
+                spacing: 2
                 amount: 24
               card_mod:
                 style: |
                   ha-card {
-                    position: relative;
-                    top: 0px;
-                    left: -67%;
+                    margin-top: 8px;
+                    padding: 4px 8px;
                     overflow: visible !important;
-                    width: 150%;
                     border-color: transparent;
+                    box-shadow: none;
+                    }
+                    ha-card > div {
+                      margin: -6px 0 -8px 0 !important;
+                      padding: 0 !important;
                   }
         - type: custom:stack-in-card
-          mode: horizontal
+          mode: vertical
           cards:
             - type: custom:mushroom-template-card
               entity: sensor.service_h_status
@@ -678,7 +748,7 @@ cards:
                 {% else %}
                   red
                 {% endif %}
-              icon: mdi:application-brackets-outline
+              icon: mdi:docker
               fill_container: true
               layout: horizontal
               tap_action:
@@ -698,8 +768,15 @@ cards:
                     .primary,
                     .secondary {
                       white-space: normal !important;
+                      font-size: 0.9em;
                       overflow: visible !important;
                       text-overflow: clip !important;
+                    }
+                    .secondary {
+                      {% set s = states(config.entity) %}
+                      color: {{ 'var(--green-color, #4caf50)' if s == 'up'
+                                else 'var(--orange-color, #ff9800)' if s == 'unknown'
+                                else 'var(--red-color, #f44336)' }} !important;
                     }
             - type: custom:uptime-card
               entity: sensor.service_h_status
@@ -715,15 +792,18 @@ cards:
               bar:
                 height: 80
                 round: 10
-                spacing: 10
+                spacing: 2
                 amount: 24
               card_mod:
                 style: |
                   ha-card {
-                    position: relative;
-                    top: 0px;
-                    left: -67%;
+                    margin-top: 8px;
+                    padding: 4px 8px;
                     overflow: visible !important;
-                    width: 150%;
                     border-color: transparent;
+                    box-shadow: none;
+                    }
+                    ha-card > div {
+                      margin: -6px 0 -8px 0 !important;
+                      padding: 0 !important;
                   }

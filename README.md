@@ -1,12 +1,19 @@
 # uptime-status-graphs
 
-![Uptime Status Card](./Uptime%20Status%20Card.png)
+![Uptime Status Card](./screenshots/uptime-status-card.png)
 
 A compact Home Assistant Lovelace layout that provides service status tiles and uptime graphs. Built from Mushroom template cards, `stack-in-card`, and `uptime-card`, this example dashboard is easy to adapt for your own sensors.
 
 Repository: `hac-uptime-status-graphs`
 
 License: MIT License
+
+<details>
+<summary>The card in Home Assistant's dashboard editor</summary>
+
+![Uptime Status Card in the Lovelace editor](./screenshots/uptime-status-editor.png)
+
+</details>
 
 ---
 

@@ -1,6 +1,6 @@
 # custom:stack-in-card
 
-A HACS card that visually merges multiple child cards into one card-like container (single border/background) instead of showing them as separate cards. `mode: horizontal` lays children left-to-right; `mode: vertical` (default) stacks them.
+A community card (install from the Marketplace) that visually merges multiple child cards into one card-like container (single border/background) instead of showing them as separate cards. `mode: horizontal` lays children left-to-right; `mode: vertical` (default) stacks them.
 
 ## Pattern used in this repo
 

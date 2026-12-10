@@ -1,6 +1,6 @@
 # Wiki schema
 
-This directory is a personal, LLM-maintained knowledge base for Home Assistant Lovelace dashboards, Jinja2 templating, and the HACS card ecosystem. It is general-purpose (not limited to this repo's dashboard) — this repo is just where it happens to live and where the first sources/pages came from.
+This directory is a personal, LLM-maintained knowledge base for Home Assistant Lovelace dashboards, Jinja2 templating, and the community custom-card ecosystem (installed from HA's built-in Marketplace). It is general-purpose (not limited to this repo's dashboard) — this repo is just where it happens to live and where the first sources/pages came from.
 
 Pattern: raw sources are immutable; the LLM reads them and writes/updates wiki pages; `index.md` and `log.md` are the navigation aids. See the parent conversation/idea doc for the full philosophy — this file just nails down the conventions for *this* instance.
 
@@ -9,7 +9,7 @@ Pattern: raw sources are immutable; the LLM reads them and writes/updates wiki p
 - `sources/` — raw, immutable inputs (clipped articles, HA docs pages, forum threads, your own notes-as-source). Never edited once added, only appended to. Each file should keep its original title/URL if known.
 - `concepts/`, `cards/`, `entities/`, `troubleshooting/` — the wiki proper. LLM-owned, freely rewritten as understanding improves.
   - `concepts/` — cross-cutting ideas: Jinja2 templating patterns, Lovelace layout mechanics, HA template sensors/entities in general, `card_mod` CSS targeting, etc.
-  - `cards/` — one page per HACS/custom card type (e.g. `mushroom-template-card.md`, `stack-in-card.md`, `uptime-card.md`). Document the options that actually matter, gotchas, and link to where it's used.
+  - `cards/` — one page per community/custom card type (e.g. `mushroom-template-card.md`, `stack-in-card.md`, `uptime-card.md`). Document the options that actually matter, gotchas, and link to where it's used.
   - `entities/` — sensor/entity design patterns (template sensors, state semantics like `up`/`unknown`/`down`, naming conventions).
   - `troubleshooting/` — specific gotchas and their fixes/workarounds, one page per issue or a grouped page per card/concept once there are enough.
 - `index.md` — catalog of every page in the wiki, grouped by the folders above, one line per page (link + summary). Update on every ingest or new page.

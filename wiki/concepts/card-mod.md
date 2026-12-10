@@ -1,6 +1,6 @@
 # card_mod
 
-HACS module that lets any Lovelace card accept a `card_mod:` block of raw CSS, scoped to that card's shadow DOM. Two forms seen in this repo:
+Community frontend module (install from the Marketplace) that lets any Lovelace card accept a `card_mod:` block of raw CSS, scoped to that card's shadow DOM. Two forms seen in this repo:
 
 ```yaml
 card_mod:

@@ -1,6 +1,6 @@
 # mushroom-template-card
 
-Part of the [Mushroom](https://github.com/piitaya/lovelace-mushroom) HACS card set. A flexible tile card where `primary`, `secondary`, `icon`, `icon_color`, `badge_icon`, and `badge_color` can all be Jinja templates, not just static entity lookups.
+Part of the [Mushroom](https://github.com/piitaya/lovelace-mushroom) community card set (install from the Marketplace). A flexible tile card where `primary`, `secondary`, `icon`, `icon_color`, `badge_icon`, and `badge_color` can all be Jinja templates, not just static entity lookups.
 
 ## Key options seen in practice
 

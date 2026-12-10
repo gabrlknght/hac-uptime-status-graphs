@@ -1,6 +1,6 @@
 # custom:auto-entities
 
-HACS card that generates a card's `entities:` (or `cards:`, for grid/stack-type host cards) list dynamically, instead of you writing it by hand. Configured with a `card:` (the host card type that receives the generated list) and a `filter:` (how to produce the list).
+Community card (install from the Marketplace) that generates a card's `entities:` (or `cards:`, for grid/stack-type host cards) list dynamically, instead of you writing it by hand. Configured with a `card:` (the host card type that receives the generated list) and a `filter:` (how to produce the list).
 
 ## What it actually supports (confirmed from source, 2026-06-17)
 

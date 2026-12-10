@@ -1,6 +1,6 @@
 # custom:uptime-card
 
-HACS card rendering a row of colored bars representing an entity's state history (like Uptime Kuma's own bar chart, but inside HA).
+Community card (install from the Marketplace) rendering a row of colored bars representing an entity's state history (like Uptime Kuma's own bar chart, but inside HA).
 
 ## Key options seen in practice
 

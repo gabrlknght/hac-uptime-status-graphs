@@ -24,3 +24,7 @@ Append-only. Format: `## [YYYY-MM-DD] <ingest|query|lint> | <short title>`, then
 - `ee1b1d2` switched every service `stack-in-card` from `mode: horizontal` to `vertical`, removed the uptime-card `left: -67%` / `width: 150%` hack, set `bar.spacing` 10 → 2, added per-status `.secondary` colors via `states(config.entity)` in card_mod, and moved multi-line `secondary:` to `|`.
 - Updated: `cards/stack-in-card.md`, `cards/uptime-card.md`, `cards/auto-entities.md`, `concepts/card-mod.md` (new `config.entity` color pattern + entity-mismatch gotcha), `concepts/jinja-in-lovelace.md` (block-scalar note), `index.md`. `troubleshooting/card-mod-overflow-hack.md` rewritten as a retired-hack page, which also closes its open "verify live" question.
 - Gotcha found in the live config: a tile whose `entity:` differs from the entity its Jinja checks shows the wrong color and opens the wrong more-info.
+
+## [2026-12-10] lint | HACS wording → Marketplace
+- Home Assistant 2026.11 made the built-in Marketplace (Settings → Marketplace) the way to install community cards; dashboard cards are under the "Dashboards" content type and register their resources automatically. Source: https://www.home-assistant.io/integrations/marketplace/
+- Reworded the card intros in `cards/*.md`, `concepts/card-mod.md` and `README.md` from "HACS card" to "community card (install from the Marketplace)". Earlier log entries are left as written.

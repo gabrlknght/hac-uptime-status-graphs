@@ -4,11 +4,13 @@ A HACS card that visually merges multiple child cards into one card-like contain
 
 ## Pattern used in this repo
 
-Each "service row" in [example.yml](../../example.yml) wraps exactly two cards in one `stack-in-card` with `mode: horizontal`:
-1. A [[cards/mushroom-template-card]] showing the status tile (icon, name, online/offline text).
-2. A [[cards/uptime-card]] showing the historical bar graph.
+Each service in [example.yml](../../example.yml) and [example-auto-entities.yml](../../example-auto-entities.yml) wraps exactly two cards in one `stack-in-card` with `mode: vertical`:
+1. A [[cards/mushroom-template-card]] on top: the status tile (icon, name, colored Online/Unknown/Offline text).
+2. A [[cards/uptime-card]] below it, at full width: the historical bar graph.
 
-Two of these `stack-in-card` blocks are then placed side by side in an outer `horizontal-stack`, giving a 2x-services-per-row grid.
+Two of these blocks sit side by side per row: in an outer `horizontal-stack` in `example.yml`, or auto-flowed by a 2-column `grid` in the auto-entities version.
+
+Until `ee1b1d2` (2026-12-10) this used `mode: horizontal`, tile left and bars right. That split the width 50/50, which squashed both halves and needed an overflow hack on the uptime-card ([[troubleshooting/card-mod-overflow-hack]]). Vertical mode gives each child the full width.
 
 ## Why it's used here instead of a plain horizontal-stack
 

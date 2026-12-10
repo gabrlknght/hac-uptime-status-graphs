@@ -26,7 +26,17 @@ card_mod:
 - Stripping borders/shadows: `border-color: transparent; box-shadow: none;` — used to make stacked cards look like one merged unit (see [[cards/stack-in-card]]).
 - Forcing text wrap: `white-space: normal !important; overflow: visible !important; text-overflow: clip !important;` on `.primary`/`.secondary` inside `mushroom-state-info$` — prevents long service names/status text from being clipped/ellipsized.
 - Icon scaling: `transform: scale(2)` plus explicit width/height on `ha-icon`/`.icon` — used on the summary tile to make its icon visually larger than default.
-- Layout overflow hack: `position: relative; left: -N%; width: M%; overflow: visible !important;` on an `ha-card` — see [[troubleshooting/card-mod-overflow-hack]].
+- State-driven text color: card_mod styles are Jinja templates with a `config` variable holding the card's own config, so one copy-pasteable block can color `.secondary` by the card's entity:
+  ```css
+  .secondary {
+    {% set s = states(config.entity) %}
+    color: {{ 'var(--green-color, #4caf50)' if s == 'up'
+              else 'var(--orange-color, #ff9800)' if s == 'unknown'
+              else 'var(--red-color, #f44336)' }} !important;
+  }
+  ```
+  Gotcha: this reads `entity:`, not whatever entity the card's `secondary:` Jinja checks. If the two differ, the text and its color disagree (a nonexistent entity reads as `unknown`, so you get orange "Online").
+- Tightening a child card: negative margins on `ha-card > div` trim built-in padding (used on the uptime-card, see [[cards/uptime-card]]). The old `left: -N%; width: M%` overflow hack is retired: [[troubleshooting/card-mod-overflow-hack]].
 
 ## Gotcha
 

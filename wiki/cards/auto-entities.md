@@ -28,7 +28,7 @@ card_param: cards
 filter:
   include:
     - type: custom:stack-in-card
-      mode: horizontal
+      mode: vertical
       cards: [...]   # mushroom-template-card + uptime-card, same Jinja as example.yml
     - type: custom:stack-in-card
       ...             # one such entry per service
@@ -42,4 +42,4 @@ This does **not** collapse the per-service Jinja duplication — each service's 
 
 ## Status
 
-Confirmed working pattern as of 2026-06-17: `filter.include` with literal per-service `type:` entries, YAML-validated with `python3 -c "import yaml; yaml.safe_load(...)"` before pasting into Lovelace. Still pending live confirmation in the user's actual Home Assistant instance (validated structurally, not yet rendered live) — and once it renders, double-check the `card_mod` overflow hack (see [[troubleshooting/card-mod-overflow-hack]]) still looks right inside the `grid` layout, which replaced the manual `horizontal-stack` wrapper from `example.yml`.
+Confirmed working pattern as of 2026-06-17: `filter.include` with literal per-service `type:` entries, YAML-validated with `python3 -c "import yaml; yaml.safe_load(...)"` before pasting into Lovelace. Still pending live confirmation in the user's actual Home Assistant instance (validated structurally, not yet rendered live). Update 2026-12-10: this file now mirrors the user's live dashboard (vertical `stack-in-card` tiles in the `grid`); the old overflow hack is gone (see [[troubleshooting/card-mod-overflow-hack]]).

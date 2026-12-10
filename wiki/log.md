@@ -19,3 +19,8 @@ Append-only. Format: `## [YYYY-MM-DD] <ingest|query|lint> | <short title>`, then
 - Corrected both files to use `filter.include` with 8 literal entries (each carrying its own `type: custom:stack-in-card`), restoring the same proven per-service Jinja `example.yml` always used. YAML-validated with `python3 -c "import yaml; yaml.safe_load(...)"` before being handed back for live testing.
 - Lesson for this wiki: the real reduction-in-duplication goal of "#3" (see prior entry) was not actually achieved by `auto-entities` — it only saves the `horizontal-stack` row-pairing boilerplate, not the per-service Jinja repetition. Recorded honestly in `cards/auto-entities.md` rather than overstating the win.
 - Updated: `cards/auto-entities.md` (full rewrite), `index.md`.
+
+## [2026-12-10] lint | Vertical redesign (`ee1b1d2`) made layout pages stale
+- `ee1b1d2` switched every service `stack-in-card` from `mode: horizontal` to `vertical`, removed the uptime-card `left: -67%` / `width: 150%` hack, set `bar.spacing` 10 → 2, added per-status `.secondary` colors via `states(config.entity)` in card_mod, and moved multi-line `secondary:` to `|`.
+- Updated: `cards/stack-in-card.md`, `cards/uptime-card.md`, `cards/auto-entities.md`, `concepts/card-mod.md` (new `config.entity` color pattern + entity-mismatch gotcha), `concepts/jinja-in-lovelace.md` (block-scalar note), `index.md`. `troubleshooting/card-mod-overflow-hack.md` rewritten as a retired-hack page, which also closes its open "verify live" question.
+- Gotcha found in the live config: a tile whose `entity:` differs from the entity its Jinja checks shows the wrong color and opens the wrong more-info.

@@ -26,7 +26,7 @@ Down: {{ ns.down | join(', ') }}
 ```
 `namespace()` is required here because plain `{% set %}` variables don't persist mutations across `{% if %}` blocks/loops in Jinja — see [[troubleshooting/jinja-namespace-why]]. The loop form means adding a service to the summary's down/unknown list is one dict entry instead of one new `{% if %}` block.
 
-**YAML block scalars for multi-line templates** — `>` (folded, used for `secondary`/`primary` where embedded newlines should collapse to spaces) vs `|` (literal, used for `icon`/`color`/`badge_icon` where the template is short and exact whitespace doesn't matter as much). Mixing the wrong style can introduce unwanted newlines or spacing in rendered text.
+**YAML block scalars for multi-line templates** — `>` (folded: newlines become spaces) vs `|` (literal: newlines kept). This repo now uses `|` for every multi-line `secondary`/`icon`/`color`/`badge_icon` (matching the live dashboard) and keeps `>` only for the summary tile's `primary`. The literal newlines are harmless in practice: mushroom's text elements collapse whitespace in rendering (and the service tiles also set `white-space: normal`). Be careful in places that *do* preserve whitespace, such as a template sensor state compared with `==`.
 
 ## Where the template sensor differs
 
